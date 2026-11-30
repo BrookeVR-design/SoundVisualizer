@@ -1,0 +1,88 @@
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: #1d4ed8;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    url("ninaji.png"),
+    linear-gradient(125deg, #071b5e, #123ca8, #176fc1, #1745a0, #09276f, #287db8, #071b5e);
+  background-position: 0 0, 0% 50%;
+  background-repeat: repeat, no-repeat;
+  background-size: 180px auto, 400% 400%;
+  animation: blue-gradient-drift 24s ease-in-out infinite;
+}
+
+@keyframes blue-gradient-drift {
+  0% {
+    background-position: 0 0, 0% 50%;
+  }
+  50% {
+    background-position: 0 0, 100% 50%;
+  }
+  100% {
+    background-position: 0 0, 0% 50%;
+  }
+}
+
+.dropdown {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  display: inline-block;
+  z-index: 3;
+}
+
+.dropdown-btn {
+  background-color: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dropdown-btn:hover {
+  background-color: #1d4ed8;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 6px;
+  padding: 6px 0;
+  list-style: none;
+  background-color: white;
+  min-width: 160px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+/* Visible state toggled by JS */
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-menu li button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  color: #1f2937;
+  text-align: left;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dropdown-menu li button:hover {
+  background-color: #f3f4f6;
+}

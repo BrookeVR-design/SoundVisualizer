@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninajirachi</title>
+    <link rel="stylesheet" href="soundstyle.css">
+</head>
+<body>
+    <div class="dropdown">
+        <button id="dropdown-btn" class="dropdown-btn" aria-expanded="false" aria-controls="dropdown-menu">
+            Pick a Song ▼
+        </button>
+        <ul id="dropdown-menu" class="dropdown-menu">
+            <li><button type="button" data-track="csirac">CSIRAC</button></li>
+            <li><button type="button" data-track="ipodTouch">iPod Touch</button></li>
+            <li><button type="button" data-track="fmycomputer">F My Computer</button></li>
+        </ul>
+    </div>
+
+    <script>
+        const dropdownButton = document.getElementById('dropdown-btn');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+
+        dropdownButton.addEventListener('click', () => {
+            const isOpen = dropdownMenu.classList.toggle('show');
+            dropdownButton.setAttribute('aria-expanded', isOpen);
+        });
+
+        dropdownMenu.addEventListener('click', (event) => {
+            const trackButton = event.target.closest('[data-track]');
+            if (!trackButton) return;
+
+            selectSong(trackButton.dataset.track);
+            dropdownMenu.classList.remove('show');
+            dropdownButton.setAttribute('aria-expanded', 'false');
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.sound.min.js"></script>
+    <script src="soundscript.js"></script>
+</body>
+</html>
